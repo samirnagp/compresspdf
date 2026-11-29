@@ -6,9 +6,12 @@ export const OPERATOR_ADDRESS = '[Your postal address, city, country]';
 export const CONTACT_EMAIL = 'easypdf.website@outlook.com';
 export const LAST_UPDATED = 'November 29, 2026';
 
-// Set these in the Render build environment only after AdSense approves the site.
+// Configure only after AdSense approval and installation/testing of a Google-certified CMP.
 // NEXT_PUBLIC_ADSENSE_CLIENT: ca-pub-XXXXXXXXXXXXXXXX
-// NEXT_PUBLIC_ADSENSE_SLOT: numeric ad-unit ID (optional; leave unset for Auto ads).
-// Empty values keep all AdSense scripts and ad placements disabled.
+// NEXT_PUBLIC_ADSENSE_SLOT: numeric ad-unit ID (optional).
+// NEXT_PUBLIC_ADSENSE_CONSENT_READY: set to "true" only after the CMP is configured and verified.
+// All three conditions must be satisfied before advertising code is loaded.
 export const ADSENSE_CLIENT: string = process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? '';
 export const ADSENSE_SLOT: string = process.env.NEXT_PUBLIC_ADSENSE_SLOT ?? '';
+export const ADSENSE_ENABLED =
+  Boolean(ADSENSE_CLIENT) && process.env.NEXT_PUBLIC_ADSENSE_CONSENT_READY === 'true';
