@@ -1,9 +1,9 @@
 'use client';
 import { useEffect } from 'react';
-import { ADSENSE_CLIENT, ADSENSE_SLOT } from '@/lib/site';
+import { ADSENSE_CLIENT, ADSENSE_ENABLED, ADSENSE_SLOT } from '@/lib/site';
 
 export default function AdSlot() {
-  const on = Boolean(ADSENSE_CLIENT && ADSENSE_SLOT);
+  const on = Boolean(ADSENSE_ENABLED && ADSENSE_SLOT);
   useEffect(() => {
     if (!on) return;
     try {
