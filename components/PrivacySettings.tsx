@@ -1,10 +1,10 @@
 'use client';
-import { ADSENSE_CLIENT } from '@/lib/site';
+import { ADSENSE_ENABLED } from '@/lib/site';
 
 type FC = { callbackQueue?: Array<Record<string, () => void>>; showRevocationMessage?: () => void };
 
 export default function PrivacySettings() {
-  if (!ADSENSE_CLIENT) return null;
+  if (!ADSENSE_ENABLED) return null;
   const open = () => {
     const w = window as unknown as { googlefc?: FC };
     w.googlefc = w.googlefc || {};
