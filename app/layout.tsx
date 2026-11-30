@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   description: 'Compress PDFs and convert PNG, WebP or BMP images to JPEG under 10KB, 50KB, 100KB or 200KB.',
   openGraph: { images: ['/og.png'], siteName: 'EasyPDF', type: 'website' },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
-  ...(ADSENSE_ENABLED ? { other: { 'google-adsense-account': ADSENSE_CLIENT } } : {}),
+  // Keep the ownership-verification meta tag present even while ads are disabled.
+  other: { 'google-adsense-account': 'ca-pub-0745097703880050' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
