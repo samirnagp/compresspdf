@@ -20,6 +20,7 @@ export default function ToolGuidePanel({ guide: g }: { guide: GuideContent }) {
       />
       <h2 id="guide-title">{g.heading}</h2>
       <p className="guide-intro">{g.intro}</p>
+      {g.note && <p className="guide-note"><strong>Note:</strong> {g.note}</p>}
       <nav className="jump" aria-label="In this guide">
         <a href="#guide-steps">Steps</a>
         <a href="#guide-tips">Tips</a>
