@@ -3,6 +3,7 @@ import type { Kind } from '@/lib/tools';
 export type GuideContent = {
   heading: string;
   intro: string;
+  note?: string;
   steps: { title: string; body: string }[];
   tips: string[];
   mistakes: string[];
@@ -106,6 +107,7 @@ export function getGuide(kind: Kind, size: number): GuideContent {
     return {
       heading: `How to compress a PDF to ${size} KB`,
       intro,
+      note: `One or two simple pages compress well to ${size} KB. A multi-page colour document with photos is the hard case, so expect softer text. Use a larger size if the form allows it.`,
       steps: [
         { title: 'Check what the form allows', body: `Find the file type and size limit on the form. If it says ${size} KB, you are on the right page. If it allows more, pick a larger size for better quality.` },
         { title: 'Choose your PDF', body: 'Tap the upload box or drop the file onto it. PDFs up to 5 MB and 30 pages are processed in your browser and are not uploaded.' },
