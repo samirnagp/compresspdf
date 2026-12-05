@@ -61,8 +61,8 @@ export default function Privacy() {
       <h2 id="transfers">5. International transfers</h2>
       <p>Our hosting servers may be outside your country, including in the United States. Where personal data from the EU, UK or Switzerland is transferred to a country without an adequacy decision, we rely on safeguards such as the European Commission&apos;s Standard Contractual Clauses or the provider&apos;s participation in an approved data transfer framework. Google may process advertising data in countries outside your own, under its own transfer safeguards. You can ask us for details using the contact above.</p>
 
-      <h2 id="rights-eu">6. Your rights under the GDPR and UK GDPR</h2>
-      <p>If you are in the EU, EEA or UK, you have the right to:</p>
+      <h2 id="rights-eu">6. Your rights under the GDPR, UK GDPR and Swiss data protection law</h2>
+      <p>If you are in the EU, EEA, the UK or Switzerland, you have the right to:</p>
       <ul>
         <li>access the personal data we hold about you and get a copy;</li>
         <li>have inaccurate data corrected;</li>
@@ -70,10 +70,10 @@ export default function Privacy() {
         <li>restrict how we use your data;</li>
         <li>object to processing based on our legitimate interests;</li>
         <li>receive your data in a portable format;</li>
-        <li>withdraw consent at any time, where we rely on consent (we currently do not).</li>
+        <li>withdraw consent at any time, where we rely on consent. We rely on your consent for cookies and similar technologies used for personalized advertising by Google AdSense. You can review or change your choice at any time using the Privacy settings link in the footer of every page.</li>
       </ul>
       <p>To use these rights, email <a href={request}>{CONTACT_EMAIL}</a>. We aim to reply within one month. Because we do not keep uploaded files or run accounts, we often hold nothing that can be linked to you, and we may ask for details such as the date and time of your request to find it.</p>
-      <p>You also have the right to complain to your local data protection authority. In the EU you can find yours on the European Data Protection Board website. In the UK it is the Information Commissioner&apos;s Office.</p>
+      <p>You also have the right to complain to your local data protection authority. In the EU you can find yours on the European Data Protection Board website. In the UK it is the Information Commissioner&apos;s Office. In Switzerland it is the Federal Data Protection and Information Commissioner.</p>
 
       <h2 id="ccpa">7. California privacy notice (CCPA/CPRA)</h2>
       <p>To the extent the California Consumer Privacy Act, as amended by the CPRA, applies to us, this section describes our practices over the past 12 months. California residents can use the rights below.</p>
