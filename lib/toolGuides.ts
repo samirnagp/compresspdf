@@ -1,0 +1,225 @@
+import type { Kind } from '@/lib/tools';
+
+export type GuideContent = {
+  heading: string;
+  intro: string;
+  note?: string;
+  steps: { title: string; body: string }[];
+  tips: string[];
+  mistakes: string[];
+  faqs: { q: string; a: string }[];
+};
+
+// Size-specific advice. Add or edit entries here; the page picks them up automatically.
+const pdfBySize: Record<number, { intro: string; tips: string[] }> = {
+  10: {
+    intro:
+      '10 KB is very small. It works for a single page of plain black-and-white text, such as a declaration or a signed letter. Photos and colour scans will not stay readable at this size.',
+    tips: [
+      'Keep it to one page. Every extra page makes the file bigger.',
+      'Scan in black and white (not colour) at 100 to 150 dpi before compressing.',
+      'Remove photos, logos and shaded backgrounds from the original if you can.',
+      'If the form allows 50 KB or more, use the larger size. It keeps the text sharper.',
+    ],
+  },
+  50: {
+    intro:
+      '50 KB suits a one or two page document such as a certificate, ID proof or signed form, as long as it is scanned at a sensible quality.',
+    tips: [
+      'Scan in grayscale at 150 dpi rather than colour at 300 dpi.',
+      'Crop the scan to the paper edge so no space is wasted on the table or background.',
+      'Combine pages into one PDF before compressing, not after.',
+      'If the text looks soft in the result, try the 100 KB option if the form allows it.',
+    ],
+  },
+  100: {
+    intro:
+      '100 KB is the most common limit on exam and job portals. It fits a few pages of text or one or two pages with a stamp or photo.',
+    tips: [
+      'Scan in grayscale unless colour is required, such as a coloured stamp.',
+      'Use 150 to 200 dpi. Higher values add size without making text easier to read.',
+      'Put all pages in one file if the form asks for a single PDF.',
+      'Zoom to 100% on the result and read a few lines to confirm it is clear.',
+    ],
+  },
+  200: {
+    intro:
+      '200 KB gives the most room. It is a good choice for multi-page documents or pages that mix text with photos, stamps or signatures.',
+    tips: [
+      'Pick the largest size your form allows. More room means better quality.',
+      'Colour pages cost more space than grayscale, so use colour only where it matters.',
+      'For long documents, check the last page as well as the first.',
+      'If the result is still too large, split the document or remove unneeded pages first.',
+    ],
+  },
+};
+
+const imageBySize: Record<number, { intro: string; tips: string[] }> = {
+  10: {
+    intro:
+      '10 KB is a very small image, usually used for a signature or a tiny thumbnail. Crop tightly and keep the background plain.',
+    tips: [
+      'Sign with a dark pen on plain white paper, then crop close to the signature.',
+      'Avoid shadows. They add detail the compressor has to keep.',
+      'Check the pixel width and height your form asks for and resize first if needed.',
+      'If the signature looks rough, use the 50 KB option when the form allows it.',
+    ],
+  },
+  50: {
+    intro:
+      '50 KB is a common limit for passport-style photos and signatures on application forms.',
+    tips: [
+      'Take the photo in even daylight in front of a plain light background.',
+      'Crop to the size the form asks for before converting, so no space is spent on extra background.',
+      'Face the camera straight on and keep the phone steady to avoid blur.',
+      'Convert once from the original. Converting an already compressed copy loses more quality.',
+    ],
+  },
+  100: {
+    intro:
+      '100 KB works well for ID card images, certificates and larger photos that must stay clear.',
+    tips: [
+      'Photograph documents flat, with all four corners in frame.',
+      'Turn off filters and beauty modes. They change the image and can cause rejection.',
+      'Use the original file, not a screenshot or a chat-app copy.',
+      'Zoom in on the result to check that text on the document is readable.',
+    ],
+  },
+  200: {
+    intro:
+      '200 KB keeps good detail, so it is a good choice for documents and photos where readability matters most.',
+    tips: [
+      'Pick the largest size your form allows for the best quality.',
+      'Keep the original so you can convert again if the form changes its limit.',
+      'Check the file type the form wants. Some accept only .jpg or .jpeg.',
+      'If the result is rejected, check the pixel dimensions as well as the file size.',
+    ],
+  },
+};
+
+export function getGuide(kind: Kind, size: number): GuideContent {
+  const isPdf = kind === 'pdf';
+  const bySize = (isPdf ? pdfBySize : imageBySize)[size];
+  const intro = bySize?.intro ?? '';
+  const sizeTips = bySize?.tips ?? [];
+
+  if (isPdf) {
+    return {
+      heading: `How to compress a PDF to ${size} KB`,
+      intro,
+      note: `One or two simple pages compress well to ${size} KB. A multi-page colour document with photos is the hard case, so expect softer text. Use a larger size if the form allows it.`,
+      steps: [
+        { title: 'Check what the form allows', body: `Find the file type and size limit on the form. If it says ${size} KB, you are on the right page. If it allows more, pick a larger size for better quality.` },
+        { title: 'Choose your PDF', body: 'Tap the upload box or drop the file onto it. PDFs up to 5 MB and 30 pages are processed in your browser and are not uploaded.' },
+        { title: 'Select the size and compress', body: `Make sure ${size} KB is selected, then press Compress PDF. The result shows the new file size. If it is still over the limit, press Try stronger compression. That uploads the file and deletes it right after.` },
+        { title: 'Download and check it', body: 'Open the downloaded file and read a few lines before you submit. If it is too blurry, try the next size up.' },
+      ],
+      tips: [
+        ...sizeTips,
+        'Always keep your original file. Compressed copies cannot be restored to full quality.',
+      ],
+      mistakes: [
+        'Compressing a file that has already been compressed several times. Start from the original.',
+        'Choosing a smaller size than needed. The smallest option is not always the best.',
+        'Skipping the check. Open the result and make sure the text is readable.',
+        'Expecting selectable text. In the browser version, pages are turned into images to reach small sizes.',
+      ],
+      faqs: [
+        { q: `Can every PDF be compressed to ${size} KB?`, a: 'No. A short, simple document usually can. Long documents, or pages full of photos, may not fit without becoming hard to read. If the result misses the target, remove pages or use a larger size.' },
+        { q: 'Is my file uploaded?', a: 'Files up to 5 MB are processed in your browser and never leave your device. Larger files are uploaded only if you choose to, and they are deleted right after processing.' },
+        { q: 'What if the result is still over my limit?', a: 'Press Try stronger compression. It uploads the file, compresses it harder and deletes it right after. If it is still too large, remove pages or choose a larger size.' },
+        { q: 'Why can I not select text in the result?', a: 'To reach small sizes, each page is turned into an image. Keep your original if you need selectable text.' },
+        { q: 'Does it cost anything?', a: 'No. It is free and needs no account.' },
+      ],
+    };
+  }
+
+  return {
+    heading: `How to convert an image to JPEG under ${size} KB`,
+    intro,
+    steps: [
+      { title: 'Check what the form allows', body: `Find the file type, pixel size and file size the form asks for. If the limit is ${size} KB, you are on the right page.` },
+      { title: 'Choose your image', body: 'Tap the upload box or drop an image onto it. PNG, WebP, GIF, BMP and most other image types work. Files up to 5 MB are processed in your browser.' },
+      { title: 'Select the size and convert', body: `Make sure ${size} KB is selected, then press Convert to JPEG. The result shows the new file size. If it is still over the limit, press Try stronger compression. That uploads the file and deletes it right after.` },
+      { title: 'Download and check it', body: 'Open the JPEG and check that the face, text or signature is clear before you upload it to the form.' },
+    ],
+    tips: [
+      ...sizeTips,
+      'Keep your original image in case you need a different size later.',
+    ],
+    mistakes: [
+      'Converting a screenshot or chat-app copy that is already low quality. Use the original photo.',
+      'Ignoring the pixel dimensions. Some forms check them as well as the file size.',
+      'Renaming a PNG to .jpg. Convert it properly so the file is a real JPEG.',
+      'Skipping the check. Zoom in to confirm the result is clear.',
+    ],
+    faqs: [
+      { q: `Will the image look worse at ${size} KB?`, a: 'Smaller files lose some detail. Photos with plain backgrounds hold up best. If the result looks soft, choose a larger size when the form allows it.' },
+      { q: 'Which image types can I convert?', a: 'PNG, WebP, GIF, BMP and most other common image types can be turned into JPEG.' },
+      { q: 'What if the result is still over my limit?', a: 'Press Try stronger compression. It uploads the file, compresses it harder and deletes it right after. If it is still too large, crop the image or choose a larger size.' },
+      { q: 'Is my image uploaded?', a: 'Files up to 5 MB are processed in your browser and never leave your device. Larger files are uploaded only if you choose to, and they are deleted right after processing.' },
+      { q: 'Does it cost anything?', a: 'No. It is free and needs no account.' },
+    ],
+  };
+}
+
+// Guide for the Custom size page (PDF or image, any size from 5 to 5,120 KB).
+export const customGuide: GuideContent = {
+  heading: 'How to compress a file to a custom size',
+  intro:
+    'Use this when your form asks for a size that is not 10, 50, 100 or 200 KB, for example 75 KB or 150 KB. It works with PDFs and images, and you can enter any size from 5 to 5,120 KB.',
+  steps: [
+    { title: 'Check the exact limit', body: 'Find the maximum size on the form. Enter that number, or a little below it, so the file is accepted.' },
+    { title: 'Choose your file', body: 'Pick a PDF or an image. Files up to 5 MB are processed in your browser. PDFs of that size and up to 30 pages are not uploaded.' },
+    { title: 'Enter the size in KB', body: 'Type the target size in the box. Use KB, not MB. For example, 1 MB is 1,024 KB.' },
+    { title: 'Compress and check', body: 'Press Compress. The result shows the new size and whether it is under your target. Open the file and check that it is clear before you submit.' },
+  ],
+  tips: [
+    'Enter the largest size the form allows. A larger target keeps more quality.',
+    'Leave a few KB of room under the limit. Some portals count size slightly differently.',
+    'Start from your original file, not from a copy that was compressed before.',
+    'If a PDF is over the target, try fewer pages or a grayscale scan.',
+  ],
+  mistakes: [
+    'Entering a size in MB. The box expects KB.',
+    'Setting a target far smaller than the file can reach. The result will be over target or hard to read.',
+    'Compressing the same file again and again. Quality drops each time.',
+    'Not opening the result before submitting.',
+  ],
+  faqs: [
+    { q: 'What sizes can I enter?', a: 'Any size from 5 to 5,120 KB.' },
+    { q: 'What if the result is over my target?', a: 'The result says it is the smallest the tool could make it. Press Try stronger compression to upload it for a harder compress, or remove pages or choose a larger target.' },
+    { q: 'Is my file uploaded?', a: 'Files up to 5 MB are processed in your browser and never leave your device. Larger files are uploaded only if you choose to, and they are deleted right after processing.' },
+    { q: 'Does it cost anything?', a: 'No. It is free and needs no account.' },
+  ],
+};
+
+// Guide for the Convert to JPEG page (no size target, keeps original dimensions).
+export const convertGuide: GuideContent = {
+  heading: 'How to convert an image to JPEG',
+  intro:
+    'Use this when a form wants a JPEG but you have a PNG, WebP, GIF or BMP image. It keeps the original dimensions and uses high JPEG quality. It does not aim for a particular file size.',
+  steps: [
+    { title: 'Choose your image', body: 'Tap the upload box or drop the image onto it. PNG, WebP, GIF, BMP and most other image types work.' },
+    { title: 'Press Convert to JPEG', body: 'Files up to 5 MB are converted in your browser and are not uploaded.' },
+    { title: 'Download the JPEG', body: 'The file is saved with a .jpg name. Open it and check that it looks right.' },
+    { title: 'Need a size limit too?', body: 'If the form also sets a size limit, use Image to JPEG under 50 KB, 100 KB or 200 KB, or Custom size.' },
+  ],
+  tips: [
+    'Convert from the original image, not a screenshot.',
+    'Images with transparent areas get a plain background in JPEG, because JPEG has no transparency.',
+    'Keep the original in case you need a different format later.',
+    'Check the pixel dimensions if the form sets them. This tool does not resize.',
+  ],
+  mistakes: [
+    'Renaming a PNG to .jpg. Convert it so the file is a real JPEG.',
+    'Expecting a small file. Photos can still be large because quality stays high.',
+    'Converting a JPEG again and again. Each save loses a little quality.',
+  ],
+  faqs: [
+    { q: 'Will the image size change?', a: 'The dimensions stay the same. The file size depends on the image and may go up or down.' },
+    { q: 'What happens to transparent areas?', a: 'JPEG cannot store transparency, so transparent areas get a solid background.' },
+    { q: 'Is my image uploaded?', a: 'Files up to 5 MB are converted in your browser and never leave your device. Larger files are uploaded only if you choose to, and they are deleted right after processing.' },
+    { q: 'Does it cost anything?', a: 'No. It is free and needs no account.' },
+  ],
+};
