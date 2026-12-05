@@ -1,32 +1,50 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import Home from '@/components/Home';
+import Tool from '@/components/Tool';
 import AdSlot from '@/components/AdSlot';
-import { HomeGuide } from '@/components/Guide';
-import { pages } from '@/lib/tools';
-import { guides } from '@/lib/guides';
+import ToolShell from '@/components/ToolShell';
+import ToolGuidePanel from '@/components/ToolGuidePanel';
+import { getPage, pages } from '@/lib/tools';
+import { getGuide } from '@/lib/toolGuides';
 
-export default function Page() {
-  const group = (kind: 'pdf' | 'image') => pages.filter((p) => p.kind === kind);
+export const dynamicParams = false;
+export const generateStaticParams = () => pages.map((p) => ({ slug: p.slug }));
+
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  const page = getPage(params.slug);
+  return page ? { title: page.title, description: page.description, alternates: { canonical: `/${page.slug}` } } : {};
+}
+
+export default function ToolPage({ params }: { params: { slug: string } }) {
+  const page = getPage(params.slug);
+  if (!page) notFound();
+  const related = pages.filter((p) => p.kind === page.kind && p.slug !== page.slug);
+  const isPdf = page.kind === 'pdf';
+  const other = isPdf
+    ? { href: `/image-to-jpeg-${page.size}kb`, label: `Image to JPEG under ${page.size} KB` }
+    : { href: `/compress-pdf-to-${page.size}kb`, label: `Compress PDF to ${page.size} KB` };
+
   return (
     <>
-      <h1>Get your file under the size limit</h1>
-      <p className="lead">Compress a PDF, or turn any image into a JPEG, at 10, 50, 100 or 200 KB. Small files never leave your browser.</p>
-      <Home />
+      <ToolShell
+        title={page.title}
+        description={page.description}
+        section={{ label: isPdf ? 'PDF' : 'Image', href: isPdf ? '/compress-pdf-to-100kb' : '/image-to-jpeg-100kb' }}
+      />
+      <Tool kind={page.kind} size={page.size} />
       <AdSlot />
-      <h2>Need an exact size?</h2>
-      <div className="size-groups">
-        <div><h3>Compress PDF</h3><ul className="links">{group('pdf').map((p) => <li key={p.slug}><Link href={`/${p.slug}`}>{p.size} KB</Link></li>)}</ul></div>
-        <div><h3>Image to JPEG</h3><ul className="links">{group('image').map((p) => <li key={p.slug}><Link href={`/${p.slug}`}>{p.size} KB</Link></li>)}</ul></div>
-        <div><h3>More tools</h3><ul className="links"><li><Link href="/compress-to-custom-size">Custom size</Link></li><li><Link href="/convert-image-to-jpeg">Convert to JPEG</Link></li></ul></div>
-      </div>
-      <h2>Guides</h2>
-      <div className="cards">
-        {guides.slice(0, 4).map((g) => (
-          <Link key={g.slug} href={`/guides/${g.slug}`} className="card"><strong>{g.title}</strong><span>{g.description}</span></Link>
-        ))}
-      </div>
-      <p><Link href="/guides">See all guides →</Link></p>
-      <HomeGuide />
+      <ToolGuidePanel guide={getGuide(page.kind, page.size)} />
+      <section className="more">
+        <h2>Other sizes</h2>
+        <ul className="links">
+          {related.map((p) => <li key={p.slug}><Link href={`/${p.slug}`}>{p.size} KB</Link></li>)}
+        </ul>
+        <h2>Need the other tool?</h2>
+        <ul className="links">
+          <li><Link href={other.href}>{other.label}</Link></li>
+        </ul>
+      </section>
     </>
   );
 }
