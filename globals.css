@@ -119,3 +119,35 @@ article section p { max-width:42em; }
 /* Selected tab: solid blue so it is clear in light and dark mode */
 .tab[aria-selected="true"] { background:var(--btn); color:#fff; box-shadow:none; }
 .tab[aria-selected="false"]:hover { color:var(--ink); }
+
+/* ---- Single-tool layout + on-page guide (append to the end of globals.css) ---- */
+.crumbs { display:flex; align-items:center; gap:8px; margin-top:14px; font-size:.9rem; color:var(--muted); }
+.crumbs a { color:var(--muted); text-decoration:none; }
+.crumbs a:hover { color:var(--link); text-decoration:underline; }
+
+.tool-head h1 { margin-top:12px; }
+.trust { display:flex; flex-wrap:wrap; gap:8px 18px; padding:0; margin:0 0 20px; list-style:none; color:var(--muted); font-size:.92rem; }
+.trust li { position:relative; padding-left:18px; }
+.trust li::before { content:""; position:absolute; left:0; top:.55em; width:8px; height:8px; border-radius:50%; background:var(--ok); }
+
+.guide { margin-top:48px; padding-top:8px; border-top:1px solid var(--line); }
+.guide h2 { margin-top:28px; }
+.guide h3 { font-size:1.05rem; margin:28px 0 10px; scroll-margin-top:16px; }
+.guide-intro { color:var(--muted); font-size:1.05rem; }
+.jump { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0; }
+.jump a { padding:6px 14px; border-radius:999px; background:var(--tint); color:var(--ink); text-decoration:none; font-weight:600; font-size:.9rem; }
+.jump a:hover { background:var(--btn); color:#fff; }
+
+.step-list { list-style:none; counter-reset:step; padding:0; margin:0; display:grid; gap:12px; }
+.step-list li { counter-increment:step; display:grid; grid-template-columns:36px 1fr; column-gap:14px; align-items:start; padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); max-width:none; }
+.step-list li::before { content:counter(step); grid-row:1 / span 2; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%; background:var(--btn); color:#fff; font-weight:700; }
+.step-list strong { display:block; }
+.step-list span { color:var(--muted); }
+
+.two-col { display:grid; gap:0 32px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+.two-col ul { padding-left:1.2em; margin:0; }
+.two-col li { margin:6px 0; }
+
+.guide-more { margin-top:24px; color:var(--muted); }
+.more { margin-top:8px; }
+
