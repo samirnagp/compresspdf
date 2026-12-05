@@ -143,6 +143,8 @@ article section p { max-width:42em; }
 .step-list li::before { content:counter(step); grid-row:1 / span 2; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%; background:var(--btn); color:#fff; font-weight:700; }
 .step-list strong { display:block; }
 .step-list span { color:var(--muted); }
+.guide-note { margin:14px 0 0; padding:12px 16px; background:var(--tint); border-left:4px solid var(--btn); border-radius:var(--radius); max-width:none; }
+
 
 .two-col { display:grid; gap:0 32px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
 .two-col ul { padding-left:1.2em; margin:0; }
