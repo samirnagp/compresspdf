@@ -213,12 +213,10 @@ export default function MergeTool() {
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}>
         <input type="file" accept="image/*" multiple onChange={(e) => { add(e.target.files); e.target.value = ''; }} />
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
-        </svg>
+        <span className="drop-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></svg></span>
         {items.length
           ? <><span className="name">{items.length} image{items.length > 1 ? 's' : ''} selected</span><span className="hint">{kb(total)} in total. Click to add more.</span></>
-          : <><strong>Choose JPEG images</strong><span className="hint">select several at once, or drop them here</span></>}
+          : <><span className="pick-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Choose JPEG images</span><span className="hint">Select several at once. Processed in your browser.</span></>}
       </label>
 
       {items.length > 0 && (
@@ -273,7 +271,7 @@ export default function MergeTool() {
       <p className="notice">Smaller quality gives a smaller file. Images are merged in your browser and never uploaded.</p>
 
       <div className="actions">
-        <button className="btn" onClick={run} disabled={items.length < 2 || busy}>{busy ? 'Working…' : mode === 'pdf' ? 'Merge into PDF' : 'Merge into JPEG'}</button>
+        <button className="btn" onClick={run} disabled={items.length < 2 || busy}>{busy ? 'Working…' : <>{mode === 'pdf' ? 'Merge into PDF' : 'Merge into JPEG'} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></>}</button>
       </div>
 
       {error && <p className="error" role="alert">{error}</p>}

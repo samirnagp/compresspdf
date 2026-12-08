@@ -18,7 +18,7 @@ export default function Home() {
   const [id, setId] = useState('pdf');
   const tab = TABS.find((t) => t.id === id) ?? TABS[0];
   return (
-    <>
+    <div className="tool-card">
       <div className="tabs" role="tablist" aria-label="Choose a tool">
         {TABS.map((t) => (
           <button key={t.id} role="tab" className="tab" aria-selected={id === t.id} onClick={() => setId(t.id)}>{t.label}</button>
@@ -28,6 +28,6 @@ export default function Home() {
       {tab.id === 'merge'
         ? <MergeTool key={tab.id} />
         : <Tool key={tab.id} kind={tab.kind} sizing={tab.sizing} size={100} />}
-    </>
+    </div>
   );
 }
