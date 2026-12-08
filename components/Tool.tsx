@@ -97,12 +97,10 @@ export default function Tool({ kind, size: initial, sizing = 'preset' }: { kind:
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); pick(e.dataTransfer.files?.[0] ?? null); }}>
         <input type="file" accept={accept} onChange={(e) => pick(e.target.files?.[0] ?? null)} />
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
-        </svg>
+        <span className="drop-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></svg></span>
         {file
           ? <><span className="name">{file.name}</span><span className="hint">{kb(file.size)}. Click to choose another file.</span></>
-          : <><strong>{chooseText}</strong><span className="hint">or drop it here</span></>}
+          : <><span className="pick-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>{chooseText}</span><span className="hint">Processed in your browser, up to 5 MB</span></>}
       </label>
 
       {sizing === 'preset' && (
@@ -110,7 +108,7 @@ export default function Tool({ kind, size: initial, sizing = 'preset' }: { kind:
           <span className="label" id="size-label">Target size</span>
           <div className="chips" role="radiogroup" aria-labelledby="size-label">
             {SIZES.map((s) => (
-              <button key={s} type="button" role="radio" aria-checked={size === s} className="chip" onClick={() => setSize(s)}>{s} KB</button>
+              <button key={s} type="button" role="radio" aria-checked={size === s} className="chip chip-mono" onClick={() => setSize(s)}>{s} KB</button>
             ))}
           </div>
         </>
@@ -126,7 +124,7 @@ export default function Tool({ kind, size: initial, sizing = 'preset' }: { kind:
       {sizing === 'none' && <p className="notice">Keeps the original dimensions and uses high JPEG quality.</p>}
 
       <div className="actions">
-        <button className="btn" onClick={() => run()} disabled={!file || busy}>{busy ? 'Working…' : action}</button>
+        <button className="btn" onClick={() => run()} disabled={!file || busy}>{busy ? 'Working…' : <>{action} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></>}</button>
       </div>
 
       {error && <p className="error" role="alert">{error}</p>}
