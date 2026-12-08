@@ -149,6 +149,28 @@ article section p { max-width:42em; }
 .two-col { display:grid; gap:0 32px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
 .two-col ul { padding-left:1.2em; margin:0; }
 .two-col li { margin:6px 0; }
+/* Header menu: clearer labels, current page highlighted */
+.site-header nav.site-nav a { display:flex; align-items:center; gap:6px; }
+.site-header nav.site-nav svg { display:none; }
+.site-header nav.site-nav a[aria-current="page"] { border-color:var(--red); }
+
+/* Phones: a row of four labelled buttons with icons under the logo */
+@media (max-width: 640px) {
+  .site-header { flex-direction:column; align-items:stretch; gap:12px; }
+  .site-header .brand { justify-content:center; }
+  .site-header nav.site-nav { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; }
+  .site-header nav.site-nav a {
+    flex-direction:column; justify-content:center; gap:4px; padding:8px 4px; min-height:62px;
+    border:1.5px solid var(--line); border-radius:12px; background:var(--surface);
+    font-size:.78rem; line-height:1.15; text-align:center;
+  }
+  .site-header nav.site-nav a:hover { border-color:var(--blue-hi); }
+  .site-header nav.site-nav svg { display:block; }
+  .site-header nav.site-nav a[aria-current="page"] { background:var(--btn); border-color:var(--btn); color:#fff; }
+  /* Home tabs: with five tabs, let the last one fill the full row */
+  .tab:last-child:nth-child(odd) { grid-column:1 / -1; }
+}
+
 
 .guide-more { margin-top:24px; color:var(--muted); }
 .more { margin-top:8px; }
