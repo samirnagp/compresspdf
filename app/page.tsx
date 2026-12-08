@@ -13,11 +13,11 @@ export default function Page() {
       <ToolShell
         crumbs={false}
         title="Get your file under the size limit"
-        description="Compress a PDF, or turn any image into a JPEG, at 10, 50, 100 or 200 KB. Small files never leave your browser."
+        description="Compress a PDF, or turn any image into a JPEG, at 10, 50, 100 or 200 KB."
       />
       <Home />
       <AdSlot />
-      <div className="guide">
+      <div className="home-more">
         <HomeGuide />
       </div>
       <h2>Need an exact size?</h2>
