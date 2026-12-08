@@ -223,3 +223,35 @@ export const convertGuide: GuideContent = {
     { q: 'Does it cost anything?', a: 'No. It is free and needs no account.' },
   ],
 };
+
+// Guide for the Merge JPEG page.
+export const mergeGuide: GuideContent = {
+  heading: 'How to merge JPEG images',
+  intro:
+    'Use this to combine several images into one PDF, with one image per page, or into one long JPEG. It is useful for forms that accept only a single file. Everything happens in your browser, so your images are not uploaded.',
+  steps: [
+    { title: 'Choose your images', body: 'Select several images at once, or drop them onto the box. You can add more later. Up to 30 images can be merged.' },
+    { title: 'Put them in order', body: 'Use the arrows to move an image up or down, and the cross to remove one. "Sort by name" orders them by file name.' },
+    { title: 'Pick the output', body: 'Choose PDF (one image per page, on A4 or at the image size), a JPEG stacked top to bottom, or a JPEG side by side. Then pick a quality.' },
+    { title: 'Merge and download', body: 'Press the merge button and download the file. If the form has a size limit, use Custom size on the result.' },
+  ],
+  tips: [
+    'Choose PDF when a form asks for several documents in one file.',
+    'Choose Small quality when the file must stay light. Choose High for documents with fine print.',
+    'Photograph or scan each page flat, with all four corners in the picture.',
+    'Check the order in the list before you merge. Changing it afterwards means merging again.',
+  ],
+  mistakes: [
+    'Mixing very different image sizes in a top-to-bottom JPEG. Everything is scaled to the same width, so small images get stretched.',
+    'Merging many large photos at High quality. The file can become very large.',
+    'Expecting selectable text in the PDF. Each page is a picture of the original.',
+    'Forgetting to check the order before merging.',
+  ],
+  faqs: [
+    { q: 'Are my images uploaded?', a: 'No. The images are merged in your browser and never leave your device.' },
+    { q: 'How many images can I merge?', a: 'Up to 30 at a time.' },
+    { q: 'Can I merge PNG or WebP images too?', a: 'Yes. Most common image types work. They are saved as JPEG inside the result.' },
+    { q: 'Why is a very long JPEG smaller than I expected?', a: 'Browsers can only create images up to a certain size. Very long merges are scaled down to fit. Use the PDF output to keep full detail on every page.' },
+    { q: 'Does it cost anything?', a: 'No. It is free and needs no account.' },
+  ],
+};

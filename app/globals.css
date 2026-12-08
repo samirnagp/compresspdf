@@ -115,3 +115,13 @@ article section p { max-width:42em; }
   .tabs { display:grid; grid-template-columns:1fr 1fr; width:100%; overflow:visible; border-radius:18px; }
   .tab { white-space:normal; text-align:center; padding:10px 8px; border-radius:14px; }
 }
+.merge-list { list-style:none; padding:0; margin:14px 0 0; display:grid; gap:8px; }
+.merge-item { display:flex; align-items:center; gap:12px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+.merge-item img { width:56px; height:56px; object-fit:cover; border-radius:8px; flex:none; background:var(--bg); }
+.merge-name { display:flex; flex-direction:column; min-width:0; flex:1; }
+.merge-name .name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; }
+.merge-name .hint { color:var(--muted); font-size:.85rem; }
+.merge-btns { display:flex; gap:6px; flex:none; }
+.btn.small { padding:6px 12px; font-size:.9rem; }
+.privacy-note { display:block; flex-basis:100%; margin-top:6px; color:var(--muted); font-size:.85rem; }
+

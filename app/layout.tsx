@@ -34,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav aria-label="Main">
             <Link href="/compress-pdf-to-100kb">PDF</Link>
             <Link href="/image-to-jpeg-100kb">Image</Link>
+            <Link href="/merge-jpeg">Merge</Link>
             <Link href="/guides">Guides</Link>
           </nav>
         </header>
