@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Script from 'next/script';
 import { Montserrat } from 'next/font/google';
 import PrivacySettings from '@/components/PrivacySettings';
+import SiteNav from '@/components/SiteNav';
 import { ADSENSE_CLIENT } from '@/lib/site';
 import './globals.css';
 
@@ -31,12 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Image src="/glyph.png" alt="" width={36} height={36} priority style={{ width: 'auto', height: 36 }} />
             <span>Easy<b>PDF</b></span>
           </Link>
-          <nav aria-label="Main">
-            <Link href="/compress-pdf-to-100kb">PDF</Link>
-            <Link href="/image-to-jpeg-100kb">Image</Link>
-            <Link href="/merge-jpeg">Merge</Link>
-            <Link href="/guides">Guides</Link>
-          </nav>
+          <SiteNav />
         </header>
         <main className="wrap">{children}</main>
         <footer className="wrap site-footer">
