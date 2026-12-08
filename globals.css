@@ -149,6 +149,8 @@ article section p { max-width:42em; }
 .two-col { display:grid; gap:0 32px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
 .two-col ul { padding-left:1.2em; margin:0; }
 .two-col li { margin:6px 0; }
+/* Append to the end of app/globals.css */
+
 /* Header menu: clearer labels, current page highlighted */
 .site-header nav.site-nav a { display:flex; align-items:center; gap:6px; }
 .site-header nav.site-nav svg { display:none; }
@@ -170,8 +172,3 @@ article section p { max-width:42em; }
   /* Home tabs: with five tabs, let the last one fill the full row */
   .tab:last-child:nth-child(odd) { grid-column:1 / -1; }
 }
-
-
-.guide-more { margin-top:24px; color:var(--muted); }
-.more { margin-top:8px; }
-
