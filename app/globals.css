@@ -302,5 +302,18 @@ details { border-radius:14px; }
 
 /* Merge tool rows keep working with the new card */
 .merge-item { background:var(--surface); }
+/* Four tabs: fill the row on wide screens, 2 x 2 on phones */
+@media (min-width: 720px) {
+  .tool-card .tabs { grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); }
+}
+
+/* "More tools" list */
+.tool-more { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+.more-card { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:var(--drop); color:var(--ink); text-decoration:none; }
+.more-card:hover { border-color:var(--btn); background:var(--tint); }
+.more-card strong { display:block; }
+.more-card .more-desc { display:block; color:var(--muted); font-size:.9rem; }
+.more-card svg { flex:none; color:var(--btn); }
+
 
 
