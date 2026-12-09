@@ -43,6 +43,24 @@ export async function compressImageLocal(file: File, targetBytes: number): Promi
   return { blob: best!, fit: false };
 }
 
+// True when a lazily loaded part of the site (for example the PDF library) could not be downloaded,
+// which usually means the connection dropped.
+export function isChunkError(e: unknown): boolean {
+  return e instanceof Error && (e.name === 'ChunkLoadError' || /Loading chunk|Failed to fetch dynamically imported|Importing a module script failed/i.test(e.message));
+}
+
+// Downloads the PDF libraries ahead of time, while the visitor is still online,
+// so compressing keeps working if the connection drops afterwards.
+export async function warmUpPdf(): Promise<void> {
+  try {
+    const pdfjs = await import('pdfjs-dist');
+    const src = new URL('pdfjs-dist/build/pdf.worker.min.js', import.meta.url).toString();
+    pdfjs.GlobalWorkerOptions.workerSrc = src;
+    await import('jspdf');
+    await fetch(src);
+  } catch { /* offline or blocked: nothing to do */ }
+}
+
 // Returns null when the PDF is too big for the browser path (caller offers upload).
 //
 // How it works: each page is drawn to a canvas and saved as a JPEG inside a new PDF.
