@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { SIZES, type Kind } from '@/lib/tools';
-import { CLIENT_MAX_BYTES, compressImageLocal, compressPdfLocal, convertToJpegLocal, type Local } from '@/lib/client';
+import { CLIENT_MAX_BYTES, compressImageLocal, compressPdfLocal, convertToJpegLocal, isChunkError, warmUpPdf, type Local } from '@/lib/client';
 
 const kb = (n: number) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${(n / 1024).toFixed(1)} KB`);
 type Result = { url: string; bytes: number; fit: boolean; via: 'browser' | 'server' };
@@ -40,6 +40,8 @@ export default function Tool({ kind, size: initial, sizing = 'preset' }: { kind:
       if (problem) { setFile(null); setError(problem); return; }
     }
     setFile(f); setError('');
+    // Fetch the PDF libraries now, while online, so the tool still works if the connection drops later.
+    if (f && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name))) void warmUpPdf();
   }
 
   const show = (blob: Blob, fit: boolean, via: Result['via']) =>
@@ -72,7 +74,13 @@ export default function Tool({ kind, size: initial, sizing = 'preset' }: { kind:
       try {
         if (sizing === 'none') local = await convertToJpegLocal(file);
         else local = isPdf ? await compressPdfLocal(file, target * 1024) : await compressImageLocal(file, target * 1024);
-      } catch { local = null; }
+      } catch (e) {
+        if (isChunkError(e)) {
+          setError('The compression tools could not be loaded. Check your internet connection, reload the page and try again.');
+          return;
+        }
+        local = null;
+      }
       if (!local) {
         setNotice('Your browser could not process this file. You can upload it instead. It is deleted right after.');
         setOfferUpload(true); return;
@@ -80,7 +88,9 @@ export default function Tool({ kind, size: initial, sizing = 'preset' }: { kind:
       show(local.blob, local.fit, 'browser');
       if (!local.fit) setOfferUpload(true);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Network error. Check your connection and try again.');
+      setError(e instanceof TypeError || !(e instanceof Error)
+        ? 'Could not reach the server. Check your internet connection and try again.'
+        : e.message);
     } finally { setBusy(false); }
   }
 

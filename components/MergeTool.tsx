@@ -19,6 +19,10 @@ const MAX_SIDE = 16000; // browsers limit canvas size, so very long merges are s
 const MAX_AREA = 16_000_000;
 const A4 = { w: 595.28, h: 841.89 };
 
+// Lazily loaded code (the PDF library) can fail to download if the connection drops.
+const warmUp = () => { import('jspdf').catch(() => {}); };
+const isChunkError = (e: unknown) => e instanceof Error && (e.name === 'ChunkLoadError' || /Loading chunk|Failed to fetch dynamically imported|Importing a module script failed/i.test(e.message));
+
 const kb = (n: number) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${(n / 1024).toFixed(1)} KB`);
 const isImage = (f: File) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(f.name);
 
@@ -157,6 +161,7 @@ export default function MergeTool() {
     setNotice(msgs.join(' '));
     setError('');
     clearResult();
+    if (take.length) warmUp(); // fetch the PDF library now, while online
     setItems((cur) => [...cur, ...take.map((file) => ({ id: nextId.current++, file, url: URL.createObjectURL(file) }))]);
   }
 
@@ -200,7 +205,9 @@ export default function MergeTool() {
         : await mergeToJpeg(items, mode, quality);
       setResult({ url: URL.createObjectURL(blob), bytes: blob.size, name: mode === 'pdf' ? 'merged.pdf' : 'merged.jpg', mode, count: items.length });
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Something went wrong. Try fewer or smaller images.');
+      setError(isChunkError(e)
+        ? 'The merge tools could not be loaded. Check your internet connection, reload the page and try again.'
+        : e instanceof Error ? e.message : 'Something went wrong. Try fewer or smaller images.');
     } finally { setBusy(false); }
   }
 
