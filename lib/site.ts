@@ -1,4 +1,4 @@
-export const SITE_NAME = 'EasyPDF';
+export const SITE_NAME = 'EasyPDF.Website';
 export const SITE_URL = 'https://www.easypdf.website';
 // TODO before launch: replace all three values below. The Privacy Policy shows them as the data controller.
 export const OPERATOR_NAME = 'Easypdf.website';
