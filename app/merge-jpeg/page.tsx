@@ -26,6 +26,7 @@ export default function Page() {
       <section className="more">
         <h2>Need a size limit on the result?</h2>
         <ul className="links">
+          <li><Link href="/guides/merge-jpeg-images-into-one-pdf">Guide: how to merge JPEG images</Link></li>
           <li><Link href="/compress-to-custom-size">Custom size</Link></li>
           <li><Link href="/compress-pdf-to-100kb">PDF 100 KB</Link></li>
           <li><Link href="/image-to-jpeg-100kb">JPEG 100 KB</Link></li>
