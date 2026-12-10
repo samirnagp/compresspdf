@@ -46,7 +46,7 @@ export default function Privacy() {
           <thead><tr><th>Information</th><th>Retention</th></tr></thead>
           <tbody>
             <tr><td>Uploaded files</td><td>Held only while processing runs, then deleted immediately. Images are processed in memory. PDFs are written to temporary storage and removed when processing ends, including on failure.</td></tr>
-            <tr><td>Rate-limit counters (IP address)</td><td>Held in memory for about one minute. Not written to disk.</td></tr>
+            <tr><td>Rate-limit counters (IP address)</td><td>Held in memory "Held in memory only, for about a minute. Not written to disk.</td></tr>
             <tr><td>Hosting and server logs</td><td>Kept by our hosting provider for the period its settings define. We do not copy them elsewhere.</td></tr>
             <tr><td>Advertising cookies and IDs</td><td>Set and stored by Google and its partners, for the periods they define. You can delete them in your browser at any time.</td></tr>
             <tr><td>Emails you send us</td><td>As long as needed to handle your request, and up to 12 months afterward.</td></tr>
