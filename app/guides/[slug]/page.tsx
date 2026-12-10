@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getGuide, guides } from '@/lib/guides';
+import YouTubeEmbed from '@/components/YouTubeEmbed';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => guides.map((g) => ({ slug: g.slug }));
@@ -20,6 +21,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
       <h1>{g.title}</h1>
       <p className="lead">{g.intro}</p>
       <p className="meta">Last updated {g.updated}</p>
+      {g.video && <YouTubeEmbed id={g.video.id} title={g.video.title} vertical={g.video.vertical} />}
       {g.sections.map((s) => (
         <section key={s.h}>
           <h2>{s.h}</h2>
