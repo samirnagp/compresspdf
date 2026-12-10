@@ -46,7 +46,7 @@ export default function Privacy() {
           <thead><tr><th>Information</th><th>Retention</th></tr></thead>
           <tbody>
             <tr><td>Uploaded files</td><td>Held only while processing runs, then deleted immediately. Images are processed in memory. PDFs are written to temporary storage and removed when processing ends, including on failure.</td></tr>
-            <tr><td>Rate-limit counters (IP address)</td><td>Held in memory "Held in memory only, for about a minute. Not written to disk.</td></tr>
+            <tr><td>Rate-limit counters (IP address)</td><td>Held in memory for about one minute. Not written to disk.</td></tr>
             <tr><td>Hosting and server logs</td><td>Kept by our hosting provider for the period its settings define. We do not copy them elsewhere.</td></tr>
             <tr><td>Advertising cookies and IDs</td><td>Set and stored by Google and its partners, for the periods they define. You can delete them in your browser at any time.</td></tr>
             <tr><td>Emails you send us</td><td>As long as needed to handle your request, and up to 12 months afterward.</td></tr>
@@ -57,6 +57,7 @@ export default function Privacy() {
       <h2 id="sharing">4. Who we share it with</h2>
       <p>We use a hosting provider, Render, to run the website and process uploads, and an email provider to receive your messages. They act as our processors and may only handle data on our instructions.</p>
       <p>We display ads from Google AdSense. Google and its advertising partners receive the advertising data described in section 2 directly from your browser. We do not give them the contents of your files, and we do not otherwise sell your information. We disclose information to others only if the law requires it.</p>
+      <p>Some guides include a video from YouTube. The video loads only after you press play. YouTube, which is operated by Google, then receives your IP address and browser details and may set cookies, as described in <a href="https://policies.google.com/privacy" rel="noopener">Google&apos;s Privacy Policy</a>.</p>
 
       <h2 id="transfers">5. International transfers</h2>
       <p>Our hosting servers may be outside your country, including in the United States. Where personal data from the EU, UK or Switzerland is transferred to a country without an adequacy decision, we rely on safeguards such as the European Commission&apos;s Standard Contractual Clauses or the provider&apos;s participation in an approved data transfer framework. Google may process advertising data in countries outside your own, under its own transfer safeguards. You can ask us for details using the contact above.</p>
@@ -100,7 +101,7 @@ export default function Privacy() {
 
       <h2 id="cookies">8. Cookies and similar technologies</h2>
       <p>EasyPDF itself sets no cookies and stores nothing in your browser. Google and its advertising partners may set cookies or use similar technologies, such as device identifiers, to show and measure ads and prevent fraud.</p>
-      <p>If you are in the EEA, UK or Switzerland, we ask for your consent before these are used for personalized ads. You can change or withdraw your choice at any time with the Privacy settings link in the footer. Elsewhere you can opt out of personalized ads at <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices" rel="noopener">aboutads.info</a>, and you can block or delete cookies in your browser settings. Blocking cookies does not stop the tool from working.</p>
+      <p>If you are in the EEA, UK or Switzerland, we ask for your consent before these are used for personalized ads. You can change or withdraw your choice at any time with the Privacy settings link in the footer. Elsewhere you can opt out of personalized ads at <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices" rel="noopener">aboutads.info</a>, and you can block or delete cookies in your browser settings. Blocking cookies does not stop the tool from working. A YouTube video that you choose to play may also set cookies.</p>
 
       <h2 id="security">9. Security</h2>
       <p>The site uses HTTPS. Uploads are limited in size and frequency, checked for the expected file type, and deleted immediately after processing. No system is perfectly secure, so for highly sensitive documents we recommend using the browser-based option, which never uploads your file.</p>
