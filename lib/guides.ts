@@ -1,7 +1,8 @@
 import { moreGuides } from './guides-more';
+import { mergeArticle } from './guides-merge';
 export type Section = { h: string; p?: string[]; ul?: string[]; ol?: string[] };
 export type Guide = {
-  slug: string; group: 'PDF' | 'Photos & images'; title: string; description: string; updated: string; intro: string;
+  slug: string; group: 'PDF' | 'Photos & images'; title: string; description: string; updated: string; intro: string;video?: { id: string; title: string; vertical?: boolean };
   sections: Section[]; links: { label: string; href: string }[];
 };
 
@@ -98,6 +99,7 @@ export const guides: Guide[] = [
       { label: 'Image to JPEG under 10 KB', href: '/image-to-jpeg-10kb' },
     ],
   },
+  mergeArticle
   ...moreGuides,
 ];
 
