@@ -325,6 +325,10 @@ details { border-radius:14px; }
 .video-label { font-weight:700; font-size:1.05rem; }
 .video-note { font-size:.8rem; color:var(--muted); }
 .video figcaption { margin-top:8px; font-size:.9rem; color:var(--muted); }
+/* Several videos side by side (wraps on small screens) */
+.video-row { display:flex; flex-wrap:wrap; gap:20px; align-items:flex-start; }
+.video-row .video { margin:20px 0; }
+
 
 
 
