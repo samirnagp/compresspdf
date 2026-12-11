@@ -314,7 +314,7 @@ details { border-radius:14px; }
 .more-card strong { display:block; }
 .more-card .more-desc { display:block; color:var(--muted); font-size:.9rem; }
 .more-card svg { flex:none; color:var(--btn); }
-video { margin:20px 0; max-width:640px; }
+.video { margin:20px 0; max-width:640px; }
 .video-vertical { max-width:320px; }
 .video-frame { position:relative; width:100%; aspect-ratio:16 / 9; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:var(--drop); }
 .video-vertical .video-frame { aspect-ratio:9 / 16; }
