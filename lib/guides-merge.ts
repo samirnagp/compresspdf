@@ -8,7 +8,10 @@ export const mergeArticle: Guide = {
   description: 'Combine several JPEG photos or scans into a single PDF or one long JPEG for an online form, with tips on order, quality and file size.',
   updated: 'December 10, 2026',
   intro: 'Many online forms accept only one file, but your document may be several photos: the pages of a certificate, the front and back of an ID card, or a few scanned sheets. This guide shows how to combine them into one PDF or one JPEG, and how to keep the result small enough to upload.',
-  video: { id: 'rwo7w6G6KlQ', title: 'Merging JPEG images with EasyPDF', vertical: true },
+  videos: [
+    { id: 'rwo7w6G6KlQ', title: 'Merging JPEG images with EasyPDF, video 1', vertical: true },
+    { id: 'j79qvsJRzFE', title: 'Merging JPEG images with EasyPDF, video 2', vertical: true },
+  ],
   sections: [
     { h: 'When you need to merge images', p: [
       'Phones and scanner apps often save each page as a separate JPEG. A form that asks for one PDF, or one image, will not accept five files, so the pictures have to be joined first.'],
