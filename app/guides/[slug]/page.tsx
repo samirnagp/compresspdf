@@ -21,7 +21,11 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
       <h1>{g.title}</h1>
       <p className="lead">{g.intro}</p>
       <p className="meta">Last updated {g.updated}</p>
-      {g.video && <YouTubeEmbed id={g.video.id} title={g.video.title} vertical={g.video.vertical} />}
+      {g.videos && g.videos.length > 0 && (
+        <div className="video-row">
+          {g.videos.map((v) => <YouTubeEmbed key={v.id} id={v.id} title={v.title} vertical={v.vertical} />)}
+        </div>
+      )}
       {g.sections.map((s) => (
         <section key={s.h}>
           <h2>{s.h}</h2>
