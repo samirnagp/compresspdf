@@ -350,3 +350,17 @@ details { border-radius:14px; }
 
 
 
+
+/* Exam photo and signature resizer */
+.rs-fields { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin-top:14px; }
+.rs-fields label, .rs-sliders label { display:flex; flex-direction:column; gap:6px; font-size:.85rem; font-weight:600; color:var(--muted); }
+.rs-fields input { font:inherit; font-size:1rem; font-weight:500; padding:11px 12px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); min-width:0; }
+.rs-fields input:focus-visible, .rs-sliders input:focus-visible { outline:3px solid var(--btn); outline-offset:2px; }
+.rs-preview { display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:18px; padding:14px; border-radius:16px; background:var(--drop); border:1px solid var(--line); }
+.rs-preview canvas { max-width:min(100%, 360px); height:auto; background:#fff; border:1px solid var(--line); border-radius:6px; }
+.rs-preview .hint { margin:0; color:var(--muted); font-size:.85rem; }
+.rs-sliders { display:grid; gap:12px; margin-top:14px; }
+.rs-sliders input[type="range"] { width:100%; accent-color:var(--btn); }
+.rs-check { display:flex; align-items:center; gap:10px; margin-top:16px; font-weight:600; cursor:pointer; }
+.rs-check input { width:20px; height:20px; accent-color:var(--btn); flex:none; }
+@media (min-width:640px) { .rs-fields { grid-template-columns:repeat(4, minmax(0, 1fr)); } }
