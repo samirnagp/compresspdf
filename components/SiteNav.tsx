@@ -7,12 +7,13 @@ import { useEffect, useRef, useState } from 'react';
 const TOOLS = [
   { href: '/compress-pdf-to-100kb', title: 'Compress PDF', desc: 'To 10, 50, 100 or 200 KB' },
   { href: '/image-to-jpeg-100kb', title: 'Image to JPEG', desc: 'Any image under a size limit' },
+  { href: '/exam-photo-resizer', title: 'Photo and signature', desc: 'Exact pixels and KB for exam forms' },
   { href: '/merge-jpeg', title: 'Merge JPEG', desc: 'Several images into one PDF or JPEG' },
   { href: '/compress-to-custom-size', title: 'Custom size', desc: 'Any size from 5 KB to 5 MB' },
   { href: '/convert-image-to-jpeg', title: 'Convert to JPEG', desc: 'Convert any image, no size limit' },
 ];
 
-const TOOL_PATHS = ['/compress-pdf-to', '/image-to-jpeg', '/convert-image-to-jpeg', '/merge-jpeg', '/compress-to-custom-size'];
+const TOOL_PATHS = ['/compress-pdf-to', '/image-to-jpeg', '/convert-image-to-jpeg', '/merge-jpeg', '/exam-photo-resizer', '/compress-to-custom-size'];
 
 export default function SiteNav() {
   const path = usePathname() || '/';

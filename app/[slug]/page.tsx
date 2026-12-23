@@ -7,16 +7,22 @@ import ToolShell from '@/components/ToolShell';
 import ToolGuidePanel from '@/components/ToolGuidePanel';
 import { getPage, pages } from '@/lib/tools';
 import { getGuide } from '@/lib/toolGuides';
+import ExamSizePage from '@/components/ExamSizePage';
+import { examSizes, getExamSize } from '@/lib/examSizes';
 
 export const dynamicParams = false;
-export const generateStaticParams = () => pages.map((p) => ({ slug: p.slug }));
+export const generateStaticParams = () => [...pages, ...examSizes].map((p) => ({ slug: p.slug }));
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  const exam = getExamSize(params.slug);
+  if (exam) return { title: exam.title, description: exam.description, alternates: { canonical: `/${exam.slug}` } };
   const page = getPage(params.slug);
   return page ? { title: page.title, description: page.description, alternates: { canonical: `/${page.slug}` } } : {};
 }
 
 export default function ToolPage({ params }: { params: { slug: string } }) {
+  const exam = getExamSize(params.slug);
+  if (exam) return <ExamSizePage exam={exam} />;
   const page = getPage(params.slug);
   if (!page) notFound();
   const related = pages.filter((p) => p.kind === page.kind && p.slug !== page.slug);

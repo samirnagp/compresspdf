@@ -255,3 +255,38 @@ export const mergeGuide: GuideContent = {
     { q: 'Does it cost anything?', a: 'No. It is free and needs no account.' },
   ],
 };
+
+export const examPhotoGuide: GuideContent = {
+  heading: 'How to resize a photo or signature for an exam form',
+  intro:
+    'Online forms usually ask for an exact size in pixels and a file size range in KB, for example 200 × 230 px and 20 to 50 KB. This tool sets both for you. Your picture is processed in your browser and is not uploaded.',
+  note:
+    'The sizes in the presets are common ones, not the rules of any one exam. Rules change, so always check the size in your own notification, and use Custom if it is different.',
+  steps: [
+    { title: 'Choose Photo or Signature', body: 'The list of sizes changes to match. Pick the one your form asks for, or choose Custom and type the width, height and KB limits yourself.' },
+    { title: 'Add your picture', body: 'Choose a file or drop it on the box. A preview appears at the exact size the form wants.' },
+    { title: 'Adjust the fit', body: 'Use Crop to fill and the sliders to centre your face. Use Fit with white edges if you do not want anything cut off.' },
+    { title: 'Resize and download', body: 'Press the resize button. The result shows its pixel size and file size so you can check it before you upload.' },
+  ],
+  tips: [
+    'Use a recent photo with a plain light background and your face clearly visible.',
+    'Sign on white paper with a dark pen, photograph it in daylight, and crop close to the signature.',
+    'For a signature, turn on the option that makes it darker and clearer.',
+    'If the form wants your name and date under the photo, use that option and check the spelling in the preview.',
+    'Save the result with a clear name such as photo.jpg or signature.jpg so you pick the right file on the form.',
+  ],
+  mistakes: [
+    'Using the sizes from last year. Check the current notification.',
+    'Choosing Stretch on a photo. Faces look squashed and a form can reject it.',
+    'Starting from a tiny or blurry picture. Resizing cannot add detail that was never there.',
+    'Photographing a signature on lined or coloured paper.',
+    'Confusing KB and MB. A form asking for 50 KB wants a very small file.',
+  ],
+  faqs: [
+    { q: 'Is my photo uploaded?', a: 'No. The picture is resized in your browser and never leaves your device.' },
+    { q: 'What if my file is below the minimum size?', a: 'The tool first raises the quality as far as it can. If the file is still under the minimum, it adds harmless filler data inside the JPEG to reach it. The picture does not change.' },
+    { q: 'What if the file is still over the maximum?', a: 'Try Crop to fill on a plainer picture, or check whether the form allows a larger limit. Busy backgrounds and very detailed photos need more space.' },
+    { q: 'Does it work on a phone?', a: 'Yes. You can pick a photo from your gallery or take one with the camera.' },
+    { q: 'Does it cost anything?', a: 'No. It is free and needs no account.' },
+  ],
+};
