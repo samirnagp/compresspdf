@@ -458,3 +458,17 @@ main.wrap > *:not(.hero) { max-width:880px; }
 @media (max-width: 520px) {
   .chip-mono { flex:1 1 0; min-width:0; padding:10px 4px; font-size:.9rem; }
 }
+/* Append at the very END of app/globals.css (after the orange design block) */
+
+/* Tools menu panel: grouped cards that scroll if the screen is short */
+.tools-panel .wrap { max-height:calc(100vh - 90px); overflow-y:auto; padding-bottom:6px; }
+.tools-panel .panel-group { margin:14px 0 8px; font-size:.78rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
+.tools-panel ul { list-style:none; margin:0; padding:0 0 8px; display:grid; gap:8px; }
+@media (min-width: 720px) { .tools-panel ul { grid-template-columns:repeat(3, 1fr); } }
+.site-bar .tools-panel li a { display:block; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--drop); color:var(--ink); text-decoration:none; }
+.site-bar .tools-panel li a:hover { border-color:var(--accent); background:var(--tint); }
+.site-bar .tools-panel li a strong { display:block; font-weight:700; }
+.site-bar .tools-panel li a span { display:block; margin-top:2px; color:var(--muted); font-size:.85rem; font-weight:400; }
+
+
+
