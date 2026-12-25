@@ -370,3 +370,95 @@ details { border-radius:14px; }
 .rs-camera input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:0; }
 .rs-camera:focus-within { outline:3px solid var(--btn); outline-offset:2px; }
 @media (hover:none) and (pointer:coarse) { .rs-camera { display:flex; } }
+/* ===== EasyPDF orange design: append at the very END of app/globals.css, after all other blocks ===== */
+
+:root {
+  --bg:#F6F7FB; --surface:#ffffff; --ink:#0F1B33; --muted:#55607A; --line:#E3E6EE;
+  --accent:#E5501A; --red:#E5501A; --blue-hi:#E5501A;
+  --btn:#D4410D; --btn-hover:#B8360A; --link:#C2410C;
+  --tint:#FFF1EA; --drop:#FFFBF9; --seg:#F1F3F8; --dash:#EE7A48;
+  --badge-bg:#FDE9E0; --badge-ink:#B33A0A; --radius:16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0E1424; --surface:#161D31; --ink:#F2F4FB; --muted:#A8B0C8; --line:#2A3350;
+    --accent:#FF7A45; --red:#FF7A45; --blue-hi:#FF7A45;
+    --btn:#C93D0B; --btn-hover:#E04A12; --link:#FF9A70;
+    --tint:#33201A; --drop:#12192B; --seg:#1D2438; --dash:#A9502C;
+    --badge-bg:#3A1F15; --badge-ink:#FFB496;
+  }
+}
+
+body { font-family:var(--font-display), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:linear-gradient(180deg, var(--surface) 0, var(--bg) 520px); }
+
+/* Wider page, readable text columns */
+.wrap { max-width:1120px; }
+main.wrap > *:not(.hero) { max-width:880px; }
+
+/* Header */
+.site-nav-wrap { display:contents; }
+.site-header nav.site-menu { margin:0 auto; }
+.header-cta { display:inline-flex; align-items:center; padding:9px 18px; border-radius:10px; border:1.5px solid var(--btn); color:var(--btn); background:transparent; font-weight:700; font-size:.95rem; text-decoration:none; }
+.header-cta:hover { background:var(--btn); color:#fff; }
+.menu-burger { display:none; align-items:center; justify-content:center; width:42px; height:42px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); cursor:pointer; }
+.panel-extra { display:flex; flex-wrap:wrap; gap:8px 18px; padding:0 0 16px; }
+.site-header nav.site-menu ~ .tools-panel .panel-extra a,
+.tools-panel .panel-extra a { padding:8px 14px; border:1px solid var(--line); border-radius:999px; color:var(--ink); text-decoration:none; font-weight:600; background:var(--surface); }
+@media (max-width: 819px) {
+  .site-header nav.site-menu, .header-cta { display:none; }
+  .menu-burger { display:inline-flex; margin-left:auto; }
+}
+
+/* Badge */
+.badge { background:var(--badge-bg); color:var(--badge-ink); }
+
+/* Home hero: text on the left, tool card on the right */
+.hero { display:grid; gap:28px; align-items:center; padding:24px 0 8px; }
+.hero-copy h1 { margin:18px 0 14px; font-size:clamp(2.1rem, 4.3vw, 3.4rem); font-weight:800; line-height:1.06; letter-spacing:-.03em; }
+.hero-copy h1 .accent { display:block; color:var(--accent); }
+.hero-copy .lead { max-width:30em; font-size:1.15rem; color:var(--muted); margin:0; }
+.hero-points { list-style:none; padding:0; margin:24px 0 0; display:grid; gap:12px; }
+.hero-points li { display:flex; align-items:center; gap:10px; font-weight:500; max-width:none; }
+.hero-points svg { flex:none; color:var(--accent); }
+.hero-copy .badge { margin-top:0; }
+@media (min-width: 900px) {
+  .hero { grid-template-columns:1.1fr 1fr; gap:48px; padding:56px 0 24px; }
+}
+@media (max-width: 899px) {
+  .hero-copy { text-align:center; }
+  .hero-copy .badge { margin-inline:auto; }
+  .hero-copy .lead { margin-inline:auto; }
+  .hero-points { display:none; }
+}
+.hero-tool { min-width:0; scroll-margin-top:16px; }
+
+/* Tool card, upload box, chips */
+.tool-card, .tool { border-radius:22px; box-shadow:0 14px 44px rgba(15,27,51,.10); }
+.drop { border:2px dashed var(--dash); border-radius:16px; background:var(--drop); }
+.drop:hover, .drop.over { border-color:var(--accent); background:var(--tint); }
+.drop-icon { width:auto; height:auto; border:0; background:none; color:var(--accent); border-radius:0; }
+.pick-btn { padding:12px 28px; border:0; border-radius:10px; background:var(--btn); color:#fff; font-weight:700; }
+.drop .pick-btn svg { display:none; }
+.drop:hover .pick-btn { background:var(--btn-hover); }
+.chip { background:var(--surface); }
+.chip-mono { font-family:inherit; font-weight:600; font-size:.95rem; padding:10px 18px; }
+.chips { gap:8px; }
+.tool .actions > .btn:first-child { border-radius:12px; }
+
+/* How it works and cards use the new accent through the colour variables */
+.how-icon { color:var(--accent); }
+
+/* Tabs: keep all four on one row inside the hero card on wide screens */
+@media (min-width: 720px) {
+  .tool-card .tabs { grid-template-columns:repeat(auto-fit, minmax(96px, 1fr)); }
+  .tool-card .tab { font-size:.88rem; padding:10px 6px; white-space:nowrap; }
+}
+
+/* Phones: all four size chips on one row */
+@media (max-width: 520px) {
+  .chip-mono { flex:1 1 0; min-width:0; padding:10px 4px; font-size:.9rem; }
+}
+
+
+
+
