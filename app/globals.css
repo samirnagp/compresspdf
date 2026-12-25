@@ -469,6 +469,33 @@ main.wrap > *:not(.hero) { max-width:880px; }
 .site-bar .tools-panel li a:hover { border-color:var(--accent); background:var(--tint); }
 .site-bar .tools-panel li a strong { display:block; font-weight:700; }
 .site-bar .tools-panel li a span { display:block; margin-top:2px; color:var(--muted); font-size:.85rem; font-weight:400; }
+/* Append at the very END of app/globals.css (after every other block): pure white background everywhere */
+
+html { color-scheme: light; }
+
+:root,
+:root:root {
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#0F1B33; --muted:#55607A; --line:#E3E6EE;
+  --accent:#E5501A; --red:#E5501A; --blue-hi:#E5501A;
+  --btn:#D4410D; --btn-hover:#B8360A; --link:#C2410C;
+  --tint:#FFF1EA; --drop:#FFFBF9; --seg:#F1F3F8; --dash:#EE7A48;
+  --badge-bg:#FDE9E0; --badge-ink:#B33A0A;
+}
+
+/* Same white look when the phone or computer is set to dark mode */
+@media (prefers-color-scheme: dark) {
+  :root,
+  :root:root {
+    --bg:#FFFFFF; --surface:#FFFFFF; --ink:#0F1B33; --muted:#55607A; --line:#E3E6EE;
+    --accent:#E5501A; --red:#E5501A; --blue-hi:#E5501A;
+    --btn:#D4410D; --btn-hover:#B8360A; --link:#C2410C;
+    --tint:#FFF1EA; --drop:#FFFBF9; --seg:#F1F3F8; --dash:#EE7A48;
+    --badge-bg:#FDE9E0; --badge-ink:#B33A0A;
+  }
+}
+
+body { background:#FFFFFF; color:var(--ink); }
+
 
 
 
