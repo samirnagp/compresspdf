@@ -458,7 +458,3 @@ main.wrap > *:not(.hero) { max-width:880px; }
 @media (max-width: 520px) {
   .chip-mono { flex:1 1 0; min-width:0; padding:10px 4px; font-size:.9rem; }
 }
-
-
-
-
