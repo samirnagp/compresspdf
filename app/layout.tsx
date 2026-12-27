@@ -30,8 +30,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="site-bar">
           <div className="wrap site-header">
             <Link className="brand" href="/" aria-label="EasyPDF home">
-              <Image src="/glyph.png" alt="" width={36} height={36} priority style={{ width: 'auto', height: 36 }} />
-              <span>Easy<b>PDF</b></span>
+              <Image src="/logo-mark.png" alt="" width={36} height={36} priority style={{ width: 'auto', height: 36 }} />
+              <span className="brand-text"><span>Easy<b>PDF</b></span><small>by PaprPix</small></span>
             </Link>
             <SiteNav />
           </div>
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav aria-label="Footer">
             <Link href="/guides">Guides</Link><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/contact">Contact</Link><PrivacySettings />
           </nav>
-          <p>© {new Date().getFullYear()} EasyPDF. Small files are processed in your browser. Larger ones are uploaded only if you choose, and deleted right after.</p>
+          <p>© {new Date().getFullYear()} EasyPDF by PaprPix. Small files are processed in your browser. Larger ones are uploaded only if you choose, and deleted right after.</p>
         </footer>
       </body>
     </html>
