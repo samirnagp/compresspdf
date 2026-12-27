@@ -50,7 +50,7 @@ export default function About() {
       <p>The <Link href="/guides">guides</Link> explain the practical side of file limits: scanner and phone settings, how size relates to dimensions and quality, what to check before you upload, and what to do if a file is still too large. They are general advice. Every form and portal has its own rules, so always follow the instructions of the one you are filling in. EasyPDF is an independent tool and is not connected with any exam body, government agency or form provider.</p>
 
       <h2>Who runs EasyPDF</h2>
-      <p>EasyPDF is run by {OPERATOR_NAME}. If you find a bug, spot a mistake in a guide, or have a request, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. If a file will not compress, tell us the file type, its size and the target size you chose. Please do not email files that contain private information.</p>
+      <p>EasyPDF is a PaprPix product, run by {OPERATOR_NAME}. If you find a bug, spot a mistake in a guide, or have a request, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. If a file will not compress, tell us the file type, its size and the target size you chose. Please do not email files that contain private information.</p>
 
       <h2>How the site is paid for</h2>
       <p>EasyPDF is free to use. It is supported by advertising through Google AdSense. Advertisers never receive your files. Where the law requires it, you are asked for your consent first, and you can change your choice at any time with the Privacy settings link in the footer. Read our <Link href="/terms">Terms of Service</Link> for the rules of use.</p>
