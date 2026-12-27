@@ -1,5 +1,6 @@
 import { moreGuides } from './guides-more';
 import { mergeArticle } from './guides-merge';
+import { compress200Article } from './guides-200kb';
 export type Section = { h: string; p?: string[]; ul?: string[]; ol?: string[] };
 export type Guide = {
   slug: string; group: 'PDF' | 'Photos & images'; title: string; description: string; updated: string; intro: string;
@@ -101,6 +102,7 @@ export const guides: Guide[] = [
     ],
   },
   mergeArticle,
+  compress200Article,
   ...moreGuides,
 ];
 
