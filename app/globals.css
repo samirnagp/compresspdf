@@ -497,6 +497,14 @@ html { color-scheme: light; }
 body { background:#FFFFFF; color:var(--ink); }
 .brand-text { display:flex; flex-direction:column; line-height:1.05; }
 .brand-text small { margin-top:3px; font-size:.68rem; font-weight:600; letter-spacing:.02em; color:var(--muted); }
+.brand img { display:block; height:auto; }
+.brand .brand-full { height:50px; width:auto; }
+.brand .brand-compact { display:none; height:34px; width:auto; }
+@media (max-width: 819px) {
+  .brand .brand-full { display:none; }
+  .brand .brand-compact { display:block; }
+}
+
 
 
 
