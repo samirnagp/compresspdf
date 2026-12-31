@@ -26,7 +26,6 @@ function diagnosticError(error: unknown, tempDir: string) {
     name: err.name ?? 'Error',
     message: clean(err.message),
     code: err.code ?? null,
-    signal: err.signal ?? null,
     killed: err.killed ?? false,
     stderr: clean(err.stderr),
   };
