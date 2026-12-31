@@ -92,7 +92,7 @@ export async function compressPdfLocal(file: File, targetBytes: number): Promise
   // For the 200 KB preset, avoid the very low-resolution fallbacks that make
   // small text and scanned details visibly soft. If the target cannot be met
   // at 1x, return the best readable result and let the user choose server processing.
-  const floorScale = targetBytes >= 200 * 1024 ? 1 : 0.6;
+  const floorScale = targetBytes >= 200 * 1024 ? 0.85 : 0.6;
   let scales = [1.5, 1.25, 1, 0.85, 0.72, floorScale]
     .filter((s, i, all) => s >= floorScale && s <= startScale && all.indexOf(s) === i && area * s * s * 4 <= MAX_CANVAS_BYTES);
   if (!scales.length) scales = [floorScale];
