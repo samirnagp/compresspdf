@@ -8,6 +8,7 @@ export type GuideContent = {
   tips: string[];
   mistakes: string[];
   faqs: { q: string; a: string }[];
+  workedExample?: { heading: string; intro: string; rows: { pages: string; budget: string; guidance: string }[]; checklist: string[] };
 };
 
 // Size-specific advice. Add or edit entries here; the page picks them up automatically.
@@ -54,6 +55,12 @@ const pdfBySize: Record<number, { intro: string; tips: string[] }> = {
   },
 };
 
+const pdfNotes: Record<number, string> = {
+10: '10 KB is realistic only for a very short, plain-text PDF. A photo-heavy or multi-page scan may become unreadable; use a larger limit if the form allows it.',
+50: '50 KB is tight for one or two pages. Certificates and signed forms may fit after a clean grayscale scan; colour pages and photos need more room.',
+100: '100 KB can suit a short text document or a few simple pages. Stamps, signatures and photos need careful checking at full size.',
+200: '200 KB provides more room for multi-page or mixed-content documents, but page count and scan quality still matter. Check every page before submitting.',
+};
 const imageBySize: Record<number, { intro: string; tips: string[] }> = {
   10: {
     intro:
@@ -107,7 +114,24 @@ export function getGuide(kind: Kind, size: number): GuideContent {
     return {
       heading: `How to compress a PDF to ${size} KB`,
       intro,
-      note: `One or two simple pages compress well to ${size} KB. A multi-page colour document with photos is the hard case, so expect softer text. Use a larger size if the form allows it.`,
+      note: pdfNotes[size],
+      ...(size === 200 ? { workedExample: {
+        heading: 'Worked planning example: a four-page application PDF',
+        intro: 'A four-page application with typed text, two scanned pages, a stamp and a signature has an average budget of about 50 KB per page under a 200 KB total limit. This is a planning estimate, not a guaranteed result: image-heavy pages may need more space than plain text.',
+        rows: [
+          { pages: '1 page', budget: 'About 200 KB', guidance: 'A clean scan has the most room. Avoid a full-colour photo unless required.' },
+          { pages: '2 pages', budget: 'About 100 KB per page', guidance: 'More manageable for text and signatures. Inspect stamps and small print.' },
+          { pages: '4 pages', budget: 'About 50 KB per page', guidance: 'A useful planning target for a short mixed document. Image-heavy pages may use more.' },
+          { pages: '8 pages', budget: 'About 25 KB per page', guidance: 'Expect visible quality loss. Check whether the portal accepts separate files.' },
+        ],
+        checklist: [
+          'Remove blank pages and pages the application does not request.',
+          'Rescan ordinary text at around 150 dpi in grayscale; keep colour only where required.',
+          'Compress once from the clean original rather than recompressing a compressed copy.',
+          'Inspect every downloaded page at 100%, especially names, dates, ID numbers, stamps and signatures.',
+          'If important details are hard to read, use a larger permitted limit or ask whether multiple files are accepted.',
+        ],
+      }} : {}),
       steps: [
         { title: 'Check what the form allows', body: `Find the file type and size limit on the form. If it says ${size} KB, you are on the right page. If it allows more, pick a larger size for better quality.` },
         { title: 'Choose your PDF', body: 'Tap the upload box or drop the file onto it. PDFs up to 5 MB and 30 pages are processed in your browser and are not uploaded.' },
