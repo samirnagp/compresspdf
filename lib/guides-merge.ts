@@ -4,7 +4,7 @@ import type { Guide } from './guides';
 export const mergeArticle: Guide = {
   slug: 'merge-jpeg-images-into-one-pdf',
   group: 'Photos & images',
-  title: 'How to Merge JPEG Images into One PDF or One JPEG',
+  title: 'Merge JPEG Images into One PDF or JPEG',
   description: 'Combine several JPEG photos or scans into a single PDF or one long JPEG for an online form, with tips on order, quality and file size.',
   updated: 'December 10, 2026',
   intro: 'Many online forms accept only one file, but your document may be several photos: the pages of a certificate, the front and back of an ID card, or a few scanned sheets. This guide shows how to combine them into one PDF or one JPEG, and how to keep the result small enough to upload.',
