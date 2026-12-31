@@ -89,9 +89,13 @@ export async function compressPdfLocal(file: File, targetBytes: number): Promise
   // Start from a resolution that suits the space available per page.
   const perPage = limit / pages.length;
   const startScale = perPage >= 60 * 1024 ? 1.5 : perPage >= 35 * 1024 ? 1.25 : perPage >= 20 * 1024 ? 1 : 0.85;
-  const FLOOR = 0.6; // never go below this resolution unless nothing else is left
-  let scales = [1.5, 1.25, 1, 0.85, 0.72, FLOOR].filter((s) => s <= startScale && area * s * s * 4 <= MAX_CANVAS_BYTES);
-  if (!scales.length) scales = [FLOOR];
+  // For the 200 KB preset, avoid the very low-resolution fallbacks that make
+  // small text and scanned details visibly soft. If the target cannot be met
+  // at 1x, return the best readable result and let the user choose server processing.
+  const floorScale = targetBytes >= 200 * 1024 ? 1 : 0.6;
+  let scales = [1.5, 1.25, 1, 0.85, 0.72, floorScale]
+    .filter((s, i, all) => s >= floorScale && s <= startScale && all.indexOf(s) === i && area * s * s * 4 <= MAX_CANVAS_BYTES);
+  if (!scales.length) scales = [floorScale];
 
   const render = async (scale: number) => {
     const out: HTMLCanvasElement[] = [];
@@ -141,8 +145,8 @@ export async function compressPdfLocal(file: File, targetBytes: number): Promise
       free(cs);
       return { blob: fit, fit: true };
     }
-    if (scale === scales[scales.length - 1]) {
-      // Last resort at the lowest resolution: lower the quality further.
+    if (scale === scales[scales.length - 1] && targetBytes < 200 * 1024) {
+      // For smaller targets only, make a final low-quality attempt.
       for (const q of [0.33, 0.27, 0.2]) {
         const out = build(cs, q);
         note(out);
