@@ -129,7 +129,9 @@ export async function compressPdfLocal(file: File, targetBytes: number): Promise
   const smallest = { blob: null as Blob | null };
   const note = (b: Blob) => { if (!smallest.blob || b.size < smallest.blob.size) smallest.blob = b; };
 
-  const MIN_Q = 0.4; // below this, text starts to look rough, so try a smaller scale first
+  // For 200 KB+ targets, preserve more detail in the browser-rendered pages.
+  // This can leave the result above the requested size, but avoids overly faded text/images.
+  const MIN_Q = targetBytes >= 200 * 1024 ? 0.68 : 0.4;
   for (const scale of scales) {
     const cs = await render(scale);
     const first = build(cs, MIN_Q);
