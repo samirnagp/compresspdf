@@ -68,6 +68,11 @@ export async function warmUpPdf(): Promise<void> {
 // high as the size limit allows, then raises JPEG quality until the file is just under
 // the limit. Resolution matters most for small text, so it drops resolution last.
 export async function compressPdfLocal(file: File, targetBytes: number): Promise<Local | null> {
+  // Very small PDF targets commonly force the browser rasterizer to discard
+  // fine text detail. Do not create a visibly degraded PDF just to approach
+  // an unrealistic target; offer the vector-preserving server route instead.
+  if (targetBytes < 200 * 1024) return null;
+
   const pdfjs = await import('pdfjs-dist');
   pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.js', import.meta.url).toString();
   const { jsPDF } = await import('jspdf');
