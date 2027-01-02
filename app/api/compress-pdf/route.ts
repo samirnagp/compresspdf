@@ -82,21 +82,34 @@ export async function POST(req: Request) {
     const inPath = path.join(dir, 'in.pdf');
     await writeFile(inPath, input);
 
+    // Re-encode embedded color/gray images as JPEG instead of only downsampling.
+    // This helps PDFs whose images are already below the old DPI threshold.
+    // Text and vector paths remain vector; image quality is reduced in measured stages.
+    const attempts = [
+      { dpi: 150, jpegQuality: 85 },
+      { dpi: 120, jpegQuality: 75 },
+      { dpi: 100, jpegQuality: 65 },
+      { dpi: 72, jpegQuality: 55 },
+    ];
     const deadline = Date.now() + 90_000;
     let best: Buffer | null = null;
-    for (const dpi of [150, 100, 72, 50, 36]) {
+
+    for (const { dpi, jpegQuality } of attempts) {
       if (Date.now() > deadline) {
-        log('processing_deadline_reached', { dpi, bestSizeBytes: best?.length ?? null });
+        log('processing_deadline_reached', { dpi, jpegQuality, bestSizeBytes: best?.length ?? null });
         break;
       }
 
-      const outPath = path.join(dir, `out-${dpi}.pdf`);
+      const outPath = path.join(dir, `out-${dpi}-q${jpegQuality}.pdf`);
       const attemptStartedAt = Date.now();
-      log('ghostscript_attempt_started', { dpi });
+      log('ghostscript_attempt_started', { dpi, jpegQuality });
 
       try {
         await run('gs', [
           '-sDEVICE=pdfwrite', '-dCompatibilityLevel=1.4', '-dNOPAUSE', '-dQUIET', '-dBATCH', '-dSAFER',
+          '-dAutoFilterColorImages=false', '-dColorImageFilter=/DCTEncode',
+          '-dAutoFilterGrayImages=false', '-dGrayImageFilter=/DCTEncode',
+          `-dJPEGQ=${jpegQuality}`, '-dPassThroughJPEGImages=false',
           '-dDownsampleColorImages=true', `-dColorImageResolution=${dpi}`,
           '-dDownsampleGrayImages=true', `-dGrayImageResolution=${dpi}`,
           '-dDownsampleMonoImages=true', `-dMonoImageResolution=${dpi}`,
@@ -105,6 +118,7 @@ export async function POST(req: Request) {
       } catch (error) {
         log('ghostscript_attempt_failed', {
           dpi,
+          jpegQuality,
           attemptDurationMs: Date.now() - attemptStartedAt,
           error: diagnosticError(error, dir),
         });
@@ -114,13 +128,14 @@ export async function POST(req: Request) {
       const out = await readFile(outPath);
       log('ghostscript_attempt_succeeded', {
         dpi,
+        jpegQuality,
         attemptDurationMs: Date.now() - attemptStartedAt,
         outputSizeBytes: out.length,
       });
 
       if (out.length <= target) {
         best = out;
-        log('compression_target_met', { dpi, outputSizeBytes: out.length, targetBytes: target });
+        log('compression_target_met', { dpi, jpegQuality, outputSizeBytes: out.length, targetBytes: target });
         return new Response(out, { headers: { 'Content-Type': 'application/pdf', 'X-Fit': '1' } });
       }
 
@@ -133,6 +148,7 @@ export async function POST(req: Request) {
         } else {
           log('stopping_negligible_savings', {
             dpi,
+            jpegQuality,
             previousBestSizeBytes: best.length,
             currentSizeBytes: out.length,
             savingRatio,
