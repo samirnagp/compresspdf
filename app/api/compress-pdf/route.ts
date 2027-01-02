@@ -118,6 +118,12 @@ export async function POST(req: Request) {
         outputSizeBytes: out.length,
       });
 
+      if (out.length <= target) {
+        best = out;
+        log('compression_target_met', { dpi, outputSizeBytes: out.length, targetBytes: target });
+        return new Response(out, { headers: { 'Content-Type': 'application/pdf', 'X-Fit': '1' } });
+      }
+
       if (!best) {
         best = out;
       } else {
@@ -133,10 +139,6 @@ export async function POST(req: Request) {
           });
           break;
         }
-      }
-      if (out.length <= target) {
-        log('compression_target_met', { dpi, outputSizeBytes: out.length, targetBytes: target });
-        return new Response(out, { headers: { 'Content-Type': 'application/pdf', 'X-Fit': '1' } });
       }
     }
 
