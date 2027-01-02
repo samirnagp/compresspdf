@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 import { CONTACT_EMAIL, LAST_UPDATED } from '@/lib/site';
-export const metadata: Metadata = { title: 'Terms of Service', alternates: { canonical: '/terms' } };
+export const metadata: Metadata = {
+  title: 'Terms of Service',
+  description: 'Review the rules for using EasyPDF, including upload limits, compression quality, file checks, service availability and your responsibility to keep originals.',
+  alternates: { canonical: '/terms' },
+};
 
 export default function Terms() {
   return (

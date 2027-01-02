@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
 import { CONTACT_EMAIL, LAST_UPDATED, OPERATOR_ADDRESS, OPERATOR_NAME } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Privacy Policy', alternates: { canonical: '/privacy' } };
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  description: 'Read how EasyPDF handles browser-processed files, optional uploads, server logs and Google advertising data, plus the privacy choices available to visitors.',
+  alternates: { canonical: '/privacy' },
+};
 
 const request = `mailto:${CONTACT_EMAIL}?subject=Privacy%20request`;
 

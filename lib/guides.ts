@@ -12,7 +12,7 @@ export const guides: Guide[] = [
   {
     slug: 'reduce-pdf-size-for-online-application',
     group: 'PDF',
-    title: 'How to Reduce a PDF’s File Size for an Online Application',
+    title: 'Reduce PDF Size for Online Applications',
     description: 'Practical ways to get a PDF under a form’s size limit without making it unreadable: scanning settings, export options, and when to compress.',
     updated: 'November 19, 2026',
     intro: 'Job portals, college applications and government forms often reject PDFs over a set size. The fix is usually simple, but the best method depends on where your PDF came from. This guide walks through the options, from the most effective to the last resort.',
@@ -58,7 +58,7 @@ export const guides: Guide[] = [
   {
     slug: 'photo-and-signature-under-50kb-for-online-forms',
     group: 'Photos & images',
-    title: 'How to Get a Photo or Signature Under 50 KB for Online Forms',
+    title: 'Photo or Signature Under 50 KB for Forms',
     description: 'How to take, crop and convert a photo or signature to a small JPEG that meets an online form’s size limit, with tips to keep it sharp.',
     updated: 'November 19, 2026',
     intro: 'Many application forms ask for a passport-style photo or a signature as a small JPEG, often under 50 KB or 100 KB. A phone photo can be several megabytes, so it has to be prepared. This guide shows how to do it without ending up with a blurry result.',

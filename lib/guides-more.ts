@@ -113,7 +113,7 @@ export const moreGuides: Guide[] = [
   {
     slug: 'resize-passport-photograph-for-online-applications',
     group: 'Photos & images',
-    title: 'How to Resize a Passport Photograph for Online Applications',
+    title: 'Resize a Passport Photo for Online Forms',
     description: 'How physical size, pixel dimensions and file size differ, how to convert millimetres to pixels, and how to prepare a photo that is accepted first time.',
     updated: UPDATED,
     intro: 'Online forms often set three separate rules for a photo: its physical or pixel size, its file size, and its file type. Getting all three right saves rejected uploads. This guide covers how to resize the photo and then reduce the file.',
@@ -134,7 +134,7 @@ export const moreGuides: Guide[] = [
   {
     slug: 'prepare-signature-for-online-forms',
     group: 'Photos & images',
-    title: 'How to Prepare a Signature for Online Forms',
+    title: 'Prepare a Signature for Online Forms',
     description: 'How to sign, capture, crop and compress a signature image so it meets the size and format rules of online forms, and how to keep it safe.',
     updated: UPDATED,
     intro: 'A signature upload looks simple, but forms are picky about size, background and file type. A clean, tightly cropped image usually becomes a very small file. Here is how to prepare one.',
@@ -155,7 +155,7 @@ export const moreGuides: Guide[] = [
   {
     slug: 'convert-png-to-jpeg',
     group: 'Photos & images',
-    title: 'How to Convert PNG to JPEG: When and Why',
+    title: 'Convert PNG to JPEG: When It Helps',
     description: 'The difference between PNG and JPEG, when converting helps, when it hurts, and how to avoid problems with transparency and sharp text.',
     updated: UPDATED,
     intro: 'PNG and JPEG store images in different ways, and picking the right one affects both quality and file size. This guide explains when converting makes sense and how to avoid common problems.',
@@ -177,7 +177,7 @@ export const moreGuides: Guide[] = [
   {
     slug: 'reduce-scanned-pdf-size',
     group: 'PDF',
-    title: 'How to Reduce the Size of a Scanned PDF',
+    title: 'Reduce a Scanned PDF’s File Size',
     description: 'Why scanned PDFs are so large, which scanner and phone settings matter most, and how to shrink one without losing readability.',
     updated: UPDATED,
     intro: 'A scanned PDF is a stack of page pictures, which is why even a few pages can reach many megabytes. Most of the saving comes from how you scan, with compression finishing the job.',
@@ -198,7 +198,7 @@ export const moreGuides: Guide[] = [
   {
     slug: 'understand-pdf-compression-quality',
     group: 'PDF',
-    title: 'Understanding PDF Compression Quality: What You Lose and How to Check',
+    title: 'PDF Compression Quality: What to Check',
     description: 'What PDF compression changes, how resolution and lossy compression affect readability, and a checklist for judging whether a compressed PDF is safe to submit.',
     updated: UPDATED,
     intro: 'Making a PDF smaller always involves a trade. Knowing what is being traded helps you pick the smallest file that is still safe to submit.',

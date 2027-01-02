@@ -505,7 +505,5 @@ body { background:#FFFFFF; color:var(--ink); }
   .brand .brand-compact { display:block; }
 }
 
-
-
-
-
+/* Use the platform UI font stack; avoid build-time external font downloads. */
+:root { --font-display: system-ui; }

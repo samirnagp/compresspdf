@@ -4,7 +4,7 @@ import type { Guide } from './guides';
 export const compress200Article: Guide = {
   slug: 'compress-pdf-to-200kb',
   group: 'PDF',
-  title: 'How to Compress a PDF to 200 KB (Without Making It Unreadable)',
+  title: 'Compress a PDF to 200 KB Without Losing Readability',
   description: 'A practical guide to getting a PDF under 200 KB: how to work out your size budget per page, the scan settings that matter, and what to do if it is still too big.',
   updated: 'December 27, 2026',
   intro: 'A limit of 200 KB is one of the most common on job, exam and college portals. It is generous enough for a short document but tight enough that a scan straight from your phone will not fit. This guide explains why, how to plan the size before you compress, and how to check the result so the form accepts it first time.',

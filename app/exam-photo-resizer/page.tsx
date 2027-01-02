@@ -8,7 +8,7 @@ import { examPhotoGuide } from '@/lib/toolGuides';
 import { examSizes } from '@/lib/examSizes';
 
 export const metadata: Metadata = {
-  title: 'Exam Photo and Signature Resizer (Exact Pixels and KB)',
+  title: 'Exam Photo & Signature Resizer',
   description: 'Resize a photo or signature to the exact pixels and KB an exam form asks for, such as 200x230 px under 50 KB. Free, no account, and nothing leaves your browser.',
   alternates: { canonical: '/exam-photo-resizer' },
 };

@@ -68,6 +68,11 @@ export async function warmUpPdf(): Promise<void> {
 // high as the size limit allows, then raises JPEG quality until the file is just under
 // the limit. Resolution matters most for small text, so it drops resolution last.
 export async function compressPdfLocal(file: File, targetBytes: number): Promise<Local | null> {
+  // Very small PDF targets commonly force the browser rasterizer to discard
+  // fine text detail. Do not create a visibly degraded PDF just to approach
+  // an unrealistic target; offer the vector-preserving server route instead.
+  if (targetBytes < 200 * 1024) return null;
+
   const pdfjs = await import('pdfjs-dist');
   pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.js', import.meta.url).toString();
   const { jsPDF } = await import('jspdf');
@@ -89,9 +94,14 @@ export async function compressPdfLocal(file: File, targetBytes: number): Promise
   // Start from a resolution that suits the space available per page.
   const perPage = limit / pages.length;
   const startScale = perPage >= 60 * 1024 ? 1.5 : perPage >= 35 * 1024 ? 1.25 : perPage >= 20 * 1024 ? 1 : 0.85;
-  const FLOOR = 0.6; // never go below this resolution unless nothing else is left
-  let scales = [1.5, 1.25, 1, 0.85, 0.72, FLOOR].filter((s) => s <= startScale && area * s * s * 4 <= MAX_CANVAS_BYTES);
-  if (!scales.length) scales = [FLOOR];
+  // Never render a PDF below its 1x PDF.js viewport in the browser. Lower
+  // scales turn small text into visibly soft page images, especially on
+  // multi-page statements and forms. If the target cannot be met at 1x,
+  // return the clearer (possibly oversized) result and offer server processing.
+  const floorScale = 1;
+  let scales = [1.5, 1.25, 1, 0.85, 0.72, floorScale]
+    .filter((s, i, all) => s >= floorScale && s <= startScale && all.indexOf(s) === i && area * s * s * 4 <= MAX_CANVAS_BYTES);
+  if (!scales.length) scales = [floorScale];
 
   const render = async (scale: number) => {
     const out: HTMLCanvasElement[] = [];
@@ -125,7 +135,9 @@ export async function compressPdfLocal(file: File, targetBytes: number): Promise
   const smallest = { blob: null as Blob | null };
   const note = (b: Blob) => { if (!smallest.blob || b.size < smallest.blob.size) smallest.blob = b; };
 
-  const MIN_Q = 0.4; // below this, text starts to look rough, so try a smaller scale first
+  // Keep a quality floor for every target. Size targets are preferences;
+  // making fine text unreadable just to hit a number is not an acceptable trade-off.
+  const MIN_Q = 0.68;
   for (const scale of scales) {
     const cs = await render(scale);
     const first = build(cs, MIN_Q);
@@ -141,8 +153,8 @@ export async function compressPdfLocal(file: File, targetBytes: number): Promise
       free(cs);
       return { blob: fit, fit: true };
     }
-    if (scale === scales[scales.length - 1]) {
-      // Last resort at the lowest resolution: lower the quality further.
+    if (scale === scales[scales.length - 1] && targetBytes < 200 * 1024) {
+      // For smaller targets only, make a final low-quality attempt.
       for (const q of [0.33, 0.27, 0.2]) {
         const out = build(cs, q);
         note(out);
