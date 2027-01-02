@@ -118,7 +118,22 @@ export async function POST(req: Request) {
         outputSizeBytes: out.length,
       });
 
-      best = !best || out.length < best.length ? out : best;
+      if (!best) {
+        best = out;
+      } else {
+        const savingRatio = (best.length - out.length) / best.length;
+        if (savingRatio >= 0.01) {
+          best = out;
+        } else {
+          log('stopping_negligible_savings', {
+            dpi,
+            previousBestSizeBytes: best.length,
+            currentSizeBytes: out.length,
+            savingRatio,
+          });
+          break;
+        }
+      }
       if (out.length <= target) {
         log('compression_target_met', { dpi, outputSizeBytes: out.length, targetBytes: target });
         return new Response(out, { headers: { 'Content-Type': 'application/pdf', 'X-Fit': '1' } });
