@@ -89,10 +89,11 @@ export async function compressPdfLocal(file: File, targetBytes: number): Promise
   // Start from a resolution that suits the space available per page.
   const perPage = limit / pages.length;
   const startScale = perPage >= 60 * 1024 ? 1.5 : perPage >= 35 * 1024 ? 1.25 : perPage >= 20 * 1024 ? 1 : 0.85;
-  // For the 200 KB preset, avoid the very low-resolution fallbacks that make
-  // small text and scanned details visibly soft. If the target cannot be met
-  // at 1x, return the best readable result and let the user choose server processing.
-  const floorScale = targetBytes >= 200 * 1024 ? 0.85 : 0.6;
+  // Never render a PDF below its 1x PDF.js viewport in the browser. Lower
+  // scales turn small text into visibly soft page images, especially on
+  // multi-page statements and forms. If the target cannot be met at 1x,
+  // return the clearer (possibly oversized) result and offer server processing.
+  const floorScale = 1;
   let scales = [1.5, 1.25, 1, 0.85, 0.72, floorScale]
     .filter((s, i, all) => s >= floorScale && s <= startScale && all.indexOf(s) === i && area * s * s * 4 <= MAX_CANVAS_BYTES);
   if (!scales.length) scales = [floorScale];
@@ -129,9 +130,9 @@ export async function compressPdfLocal(file: File, targetBytes: number): Promise
   const smallest = { blob: null as Blob | null };
   const note = (b: Blob) => { if (!smallest.blob || b.size < smallest.blob.size) smallest.blob = b; };
 
-  // For 200 KB+ targets, preserve more detail in the browser-rendered pages.
-  // This can leave the result above the requested size, but avoids overly faded text/images.
-  const MIN_Q = targetBytes >= 200 * 1024 ? 0.68 : 0.4;
+  // Keep a quality floor for every target. Size targets are preferences;
+  // making fine text unreadable just to hit a number is not an acceptable trade-off.
+  const MIN_Q = 0.68;
   for (const scale of scales) {
     const cs = await render(scale);
     const first = build(cs, MIN_Q);
